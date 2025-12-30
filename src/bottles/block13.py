@@ -17,17 +17,22 @@ class Bottles:
 
 
 class BottleNumber:
+    _registry = []
+
     def __init__(self, number):
         self.number = number
 
     def __new__(cls, number):
-        candidates = [BottleNumber6, BottleNumber1, BottleNumber0, BottleNumber]
-        for candidate in candidates:
+        for candidate in cls._registry:
             if candidate.handles(number):
                 return super().__new__(candidate)
 
     def __repr__(self):
         return f"{self.quantity()} {self.container()}"
+
+    @classmethod
+    def register(cls, candidate):
+        cls._registry.insert(0, candidate)
 
     @staticmethod
     def handles(number):
@@ -49,6 +54,9 @@ class BottleNumber:
         return BottleNumber(self.number - 1)
 
 
+BottleNumber.register(BottleNumber)
+
+
 class BottleNumber0(BottleNumber):
     @staticmethod
     def handles(number):
@@ -64,6 +72,9 @@ class BottleNumber0(BottleNumber):
         return BottleNumber(99)
 
 
+BottleNumber.register(BottleNumber0)
+
+
 class BottleNumber1(BottleNumber):
     @staticmethod
     def handles(number):
@@ -76,6 +87,9 @@ class BottleNumber1(BottleNumber):
         return "it"
 
 
+BottleNumber.register(BottleNumber1)
+
+
 class BottleNumber6(BottleNumber):
     @staticmethod
     def handles(number):
@@ -86,3 +100,6 @@ class BottleNumber6(BottleNumber):
 
     def quantity(self):
         return "1"
+
+
+BottleNumber.register(BottleNumber6)

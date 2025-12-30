@@ -21,16 +21,17 @@ class BottleNumber:
         self.number = number
 
     def __new__(cls, number):
-        class_names = {
-            0: BottleNumber0,
-            1: BottleNumber1,
-            6: BottleNumber6,
-        }
-        cls = class_names.get(number, BottleNumber)
-        return super().__new__(cls)
+        candidates = [BottleNumber6, BottleNumber1, BottleNumber0, BottleNumber]
+        for candidate in candidates:
+            if candidate.handles(number):
+                return super().__new__(candidate)
 
     def __repr__(self):
         return f"{self.quantity()} {self.container()}"
+
+    @staticmethod
+    def handles(number):
+        return True
 
     def container(self):
         return "bottles"
@@ -49,6 +50,10 @@ class BottleNumber:
 
 
 class BottleNumber0(BottleNumber):
+    @staticmethod
+    def handles(number):
+        return number == 0
+
     def quantity(self):
         return "no more"
 
@@ -60,6 +65,10 @@ class BottleNumber0(BottleNumber):
 
 
 class BottleNumber1(BottleNumber):
+    @staticmethod
+    def handles(number):
+        return number == 1
+
     def container(self):
         return "bottle"
 
@@ -68,6 +77,10 @@ class BottleNumber1(BottleNumber):
 
 
 class BottleNumber6(BottleNumber):
+    @staticmethod
+    def handles(number):
+        return number == 6
+
     def container(self):
         return "six-pack"
 

@@ -21,7 +21,12 @@ class BottleNumber:
         self.number = number
 
     def __new__(cls, number):
-        cls = globals().get(f"BottleNumber{number}", BottleNumber)
+        class_names = {
+            0: BottleNumber0,
+            1: BottleNumber1,
+            6: BottleNumber6,
+        }
+        cls = class_names.get(number, BottleNumber)
         return super().__new__(cls)
 
     def __repr__(self):
